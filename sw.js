@@ -1,4 +1,4 @@
-var CACHE = "fases-v1";
+var CACHE = "fases-v2";
 var ARQUIVOS = [
   "/fases/",
   "/fases/index.html",
