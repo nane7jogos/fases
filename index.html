@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FASES</title>
+<meta name="description" content="FASES — conteúdos separados por classificação, nas mãos do responsável.">
+<meta property="og:title" content="FASES">
+<meta property="og:description" content="Conteúdos separados por classificação, nas mãos do responsável.">
+<meta property="og:image" content="https://nane7jogos.github.io/fases/share.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --fundo:#000; --cartao:#1a1a1a; --cartao2:#262626; --texto:#fff; --texto2:#bdbdbd;
+  --borda:#3a3a3a; --botao:#fff; --botao-texto:#000;
+}
+body[data-tema="claro"]{
+  --fundo:#fff; --cartao:#f2f2f2; --cartao2:#e6e6e6; --texto:#000; --texto2:#555;
+  --borda:#cfcfcf; --botao:#000; --botao-texto:#fff;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--fundo); color:var(--texto);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding:14px 14px 96px; max-width:560px; margin:0 auto;
+}
+header{display:flex; align-items:center; justify-content:space-between; margin:2px 0 14px}
+.logo{font-size:40px; font-weight:900; letter-spacing:2px}
+.icon-btn{
+  background:var(--cartao2); color:var(--texto); border:1px solid var(--borda);
+  width:48px; height:48px; border-radius:50%; font-size:22px; cursor:pointer;
+}
+#btn-sair{
+  position:fixed; top:10px; right:10px; z-index:60;
+  background:var(--botao); color:var(--botao-texto); border:none;
+  font-size:15px; font-weight:800; padding:9px 18px; border-radius:999px; cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+body{padding-top:56px}
+.faixas{display:flex; gap:7px; justify-content:space-between}
+.faixa-btn{background:none;border:none;padding:0;cursor:pointer;text-align:center}
+.faixa-selo{
+  width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;font-weight:900;color:#fff;margin:0 auto;
+}
+.faixa-btn.sel .faixa-selo{outline:3px solid var(--texto); outline-offset:2px}
+.faixa-cont{font-size:13px;color:var(--texto2);margin-top:4px}
+.painel{
+  margin-top:14px;border-radius:18px;padding:16px;background:var(--cartao);
+  border:1px solid var(--borda);
+}
+.painel-tit{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800}
+.painel p{margin:8px 0 0;font-size:16px;line-height:1.35}
+.cartao{
+  background:var(--cartao); border:1px solid var(--borda); border-radius:18px;
+  padding:14px 16px; margin-top:12px;
+}
+.item-linha{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item-nome{font-size:18px;font-weight:700;word-break:break-word}
+.selo{
+  min-width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:16px;color:#fff;padding:0 6px;flex:none;
+}
+.vazio{color:var(--texto2);font-size:16px;text-align:center;padding:18px 0}
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--fundo);
+  border-top:1px solid var(--borda);display:flex;justify-content:space-around;
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom)); max-width:560px;margin:0 auto;
+}
+nav button{
+  background:none;border:none;color:var(--texto2);font-size:15px;font-weight:700;
+  padding:9px 14px;border-radius:999px;cursor:pointer;
+}
+nav button.ativa{background:var(--cartao2);color:var(--texto)}
+h2{font-size:20px;margin:20px 0 4px}
+label{font-size:14px;color:var(--texto2);display:block;margin:12px 0 6px}
+input[type=text],input[type=password]{
+  width:100%;padding:13px;border-radius:12px;border:1px solid var(--borda);
+  background:var(--cartao);color:var(--texto);font-size:17px;
+}
+.btn{
+  background:var(--botao);color:var(--botao-texto);border:none;border-radius:999px;
+  padding:12px 20px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;width:100%;
+}
+.btn-sec{
+  background:var(--cartao2);color:var(--texto);border:1px solid var(--borda);border-radius:999px;
+  padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px;
+}
+.btn-mini{
+  background:var(--cartao2);color:var(--texto);border:1px solid var(--borda);border-radius:999px;
+  padding:7px 13px;font-size:14px;font-weight:700;cursor:pointer;
+}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:none;background:none;padding:0;cursor:pointer}
+.chip .faixa-selo{width:40px;height:40px;font-size:16px}
+.chip.sel .faixa-selo{outline:3px solid var(--texto);outline-offset:2px}
+.msg{font-size:15px;margin-top:10px;min-height:20px}
+.historico{font-size:14px;color:var(--texto2);margin-top:8px;line-height:1.5}
+.tela-sair{
+  position:fixed;inset:0;background:var(--fundo);z-index:80;display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:18px;
+}
+.tela-sair.aberta{display:flex}
+.tela-sair .logo{font-size:54px}
+select{
+  width:100%;padding:12px;border-radius:12px;border:1px solid var(--borda);
+  background:var(--cartao);color:var(--texto);font-size:16px;margin-top:6px;
+}
+.escondido{display:none}
+</style>
+</head>
+<body data-tema="escuro">
+<button id="btn-sair" type="button">Sair</button>
+
+<header>
+  <div class="logo">FASES</div>
+  <button class="icon-btn" id="btn-tema" type="button" aria-label="Trocar tema">☀️</button>
+</header>
+
+<main id="tela-conteudos">
+  <div class="faixas" id="faixas"></div>
+  <div id="painel"></div>
+  <div id="lista-conteudos"></div>
+</main>
+
+<main id="tela-dependentes" class="escondido">
+  <div id="lista-dependentes"></div>
+</main>
+
+<main id="tela-responsavel" class="escondido">
+  <div id="resp-conteudo"></div>
+</main>
+
+<nav>
+  <button type="button" data-tela="conteudos" class="ativa">Conteúdos</button>
+  <button type="button" data-tela="dependentes">Dependentes</button>
+  <button type="button" data-tela="responsavel">Responsável</button>
+</nav>
+
+<div class="tela-sair" id="tela-sair">
+  <div class="logo">FASES</div>
+  <button class="btn" style="max-width:260px" id="btn-voltar" type="button">Entrar de novo</button>
+</div>
+<script>
+"use strict";
+var FAIXAS = [
+  {id:"L",  nome:"Livre",   cor:"#00963f", txt:"#fff", idade:"Para todas as idades.", pode:"Conteúdo leve; violência de desenho bem fraquinha.", naopode:"Violência de verdade, sexo ou drogas."},
+  {id:"6",  nome:"6 anos",  cor:"#e6007e", txt:"#fff", idade:"A partir de 6 anos.", pode:"Fantasia leve e sustos bem leves.", naopode:"Violência de verdade, sexo ou drogas."},
+  {id:"10", nome:"10 anos", cor:"#009fe3", txt:"#fff", idade:"A partir de 10 anos.", pode:"Palavrões leves, lutas sem sangue, sustos, referências a tabaco e álcool.", naopode:"Sangue, referências sexuais ou drogas."},
+  {id:"12", nome:"12 anos", cor:"#ffcc00", txt:"#000", idade:"A partir de 12 anos.", pode:"Palavrões, sangue e ferimentos, referências sexuais, consumo de tabaco e álcool.", naopode:"Nudez, sexo explícito ou drogas ilícitas."},
+  {id:"14", nome:"14 anos", cor:"#f39200", txt:"#fff", idade:"A partir de 14 anos.", pode:"Morte, nudez, cenários eróticos, inferência de droga ilícita.", naopode:"Sexo explícito, tortura ou consumo de drogas ilícitas."},
+  {id:"16", nome:"16 anos", cor:"#e30613", txt:"#fff", idade:"A partir de 16 anos.", pode:"Violência forte e frequente, relações sexuais, consumo de drogas ilícitas.", naopode:"Sexo explícito ou apologia de drogas e violência."},
+  {id:"18", nome:"18 anos", cor:"#000000", txt:"#fff", idade:"A partir de 18 anos.", pode:"Conteúdo só para adultos: sexo explícito e violência extrema.", naopode:"É a faixa mais alta: nada fica acima dela."}
+];
+function seloStyle(f){ return "background:"+f.cor+";color:"+f.txt+(f.id==="18"?";border:2px solid #8a8a8a":""); }
+function faixa(id){ for (var i=0;i<FAIXAS.length;i++) if (FAIXAS[i].id===id) return FAIXAS[i]; return FAIXAS[0]; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function hoje(){ return new Date().toLocaleDateString("pt-BR"); }
+function novoId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+
+var dados = {dependentes:[], conteudos:[], autorizacoes:[]};
+try {
+  var salvo = localStorage.getItem("fases-dados");
+  if (salvo) { var p = JSON.parse(salvo); if (p && p.dependentes && p.conteudos && p.autorizacoes) dados = p; }
+} catch(e){}
+function salvar(){ try{ localStorage.setItem("fases-dados", JSON.stringify(dados)); }catch(e){} }
+
+var faixaSel = null, areaAberta = false;
+
+/* ---------- tema ---------- */
+var tema = "escuro";
+try{ tema = localStorage.getItem("fases-tema") || "escuro"; }catch(e){}
+function aplicarTema(){
+  document.body.setAttribute("data-tema", tema);
+  document.getElementById("btn-tema").textContent = (tema === "escuro") ? "☀️" : "🌙";
+}
+document.getElementById("btn-tema").addEventListener("click", function(){
+  tema = (tema === "escuro") ? "claro" : "escuro";
+  try{ localStorage.setItem("fases-tema", tema); }catch(e){}
+  aplicarTema();
+});
+
+/* ---------- sair ---------- */
+document.getElementById("btn-sair").addEventListener("click", function(){
+  document.getElementById("tela-sair").classList.add("aberta");
+});
+document.getElementById("btn-voltar").addEventListener("click", function(){
+  document.getElementById("tela-sair").classList.remove("aberta");
+});
+
+/* ---------- abas ---------- */
+var botoesNav = document.querySelectorAll("nav button");
+botoesNav.forEach(function(b){
+  b.addEventListener("click", function(){
+    botoesNav.forEach(function(x){ x.classList.remove("ativa"); });
+    b.classList.add("ativa");
+    ["conteudos","dependentes","responsavel"].forEach(function(t){
+      document.getElementById("tela-"+t).classList.toggle("escondido", t !== b.getAttribute("data-tela"));
+    });
+    if (b.getAttribute("data-tela") === "responsavel") renderResp();
+  });
+});
+
+/* ---------- conteúdos ---------- */
+function seloHTML(f, grande){
+  var x = faixa(f);
+  return '<span class="selo" style="'+seloStyle(x)+(grande?';width:52px;height:52px;font-size:20px':'')+'">'+esc(x.id)+'</span>';
+}
+function renderConteudos(){
+  var box = document.getElementById("faixas");
+  box.innerHTML = FAIXAS.map(function(f){
+    var n = dados.conteudos.filter(function(c){ return c.faixa === f.id; }).length;
+    return '<button type="button" class="faixa-btn'+(faixaSel===f.id?" sel":"")+'" data-faixa="'+f.id+'">' +
+      '<span class="faixa-selo" style="'+seloStyle(f)+'">'+f.id+'</span>' +
+      '<div class="faixa-cont">'+n+'</div></button>';
+  }).join("");
+  box.querySelectorAll(".faixa-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var f = b.getAttribute("data-faixa");
+      faixaSel = (faixaSel === f) ? null : f;
+      renderConteudos();
+    });
+  });
+  var painel = document.getElementById("painel");
+  if (faixaSel){
+    var f = faixa(faixaSel);
+    painel.innerHTML = '<div class="painel"><div class="painel-tit">'+seloHTML(f.id,true)+
+      '<span>Faixa '+esc(f.nome)+'</span></div>'+
+      '<p>'+esc(f.idade)+'</p><p><b>Pode:</b> '+esc(f.pode)+'</p><p><b>Não pode:</b> '+esc(f.naopode)+'</p></div>';
+  } else painel.innerHTML = "";
+  var lista = dados.conteudos.filter(function(c){ return !faixaSel || c.faixa === faixaSel; });
+  var el = document.getElementById("lista-conteudos");
+  if (!lista.length){
+    el.innerHTML = '<div class="cartao vazio">Nenhum conteúdo cadastrado</div>';
+  } else {
+    el.innerHTML = lista.map(function(c){
+      return '<div class="cartao"><div class="item-linha"><span class="item-nome">'+esc(c.nome)+'</span>'+seloHTML(c.faixa)+'</div></div>';
+    }).join("");
+  }
+}
+
+/* ---------- dependentes ---------- */
+function nomeDep(id){ for (var i=0;i<dados.dependentes.length;i++) if (dados.dependentes[i].id===id) return dados.dependentes[i].nome; return ""; }
+function renderDependentes(){
+  var el = document.getElementById("lista-dependentes");
+  if (!dados.dependentes.length){
+    el.innerHTML = '<div class="cartao vazio">Nenhum dependente cadastrado</div>';
+    return;
+  }
+  el.innerHTML = dados.dependentes.map(function(d){
+    var sup = d.supervisao && d.supervisao.ativa === false
+      ? "Supervisão encerrada em " + esc(d.supervisao.encerradaEm || "")
+      : "Supervisão ativa";
+    return '<div class="cartao"><div class="item-linha"><span class="item-nome">'+esc(d.nome)+'</span>'+seloHTML(d.faixa)+'</div>'+
+      '<div class="historico">'+sup+'</div></div>';
+  }).join("");
+}
+
+/* ---------- responsável: senha ---------- */
+function hashReserva(texto){
+  /* reserva caso o aparelho não ofereça SHA-256: mistura forte o bastante p/ a trava local */
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57, h3 = 0x9e3779b9;
+  var s = texto;
+  for (var r = 0; r < 800; r++){
+    for (var i = 0; i < s.length; i++){
+      var ch = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+      h3 = Math.imul(h3 ^ (ch + r), 3266489917);
+    }
+    s = h1.toString(16) + h2.toString(16) + h3.toString(16) + texto;
+  }
+  function hx(h){ return ("0000000" + (h >>> 0).toString(16)).slice(-8); }
+  return hx(h1) + hx(h2) + hx(h3) + hx(h1 ^ h3) + hx(h2 ^ h1);
+}
+function sha256(texto){
+  if (window.crypto && crypto.subtle && crypto.subtle.digest){
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+    }).catch(function(){ return hashReserva(texto); });
+  }
+  return Promise.resolve(hashReserva(texto));
+}
+function registroSenha(){ try{ var r = localStorage.getItem("fases-senha"); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function conferirSenha(digitada){
+  var reg = registroSenha(); if (!reg) return Promise.resolve(false);
+  return sha256(reg.salt + ":" + digitada).then(function(h){ return h === reg.hash; });
+}
+function gravarSenha(nova){
+  var salt = novoId() + novoId();
+  return sha256(salt + ":" + nova).then(function(h){
+    try{ localStorage.setItem("fases-senha", JSON.stringify({salt:salt, hash:h})); }catch(e){}
+  });
+}
+function senhaValida(s){ return /^[A-Za-z0-9]{4,12}$/.test(s); }
+
+function chipsHTML(selecionada, classe){
+  return '<div class="chips" data-chips="'+classe+'">' + FAIXAS.map(function(f){
+    return '<button type="button" class="chip'+(selecionada===f.id?" sel":"")+'" data-chip="'+f.id+'" data-grupo="'+classe+'">' +
+      '<span class="faixa-selo" style="'+seloStyle(f)+'">'+f.id+'</span></button>';
+  }).join("") + '</div>';
+}
+function ligarChips(raiz, grupo, callback){
+  raiz.querySelectorAll('[data-grupo="'+grupo+'"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      raiz.querySelectorAll('[data-grupo="'+grupo+'"]').forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel"); callback(b.getAttribute("data-chip"));
+    });
+  });
+}
+
+function renderResp(){
+  var el = document.getElementById("resp-conteudo");
+  var reg = registroSenha();
+  if (!reg){
+    el.innerHTML = '<div class="cartao"><div class="item-nome">Criar a senha do responsável</div>' +
+      '<label>Senha (4 a 12 letras ou números)</label><input type="password" id="s-nova" autocomplete="new-password">' +
+      '<label>Repita a senha</label><input type="password" id="s-nova2" autocomplete="new-password">' +
+      '<div class="msg" id="s-msg"></div><button class="btn" id="s-criar" type="button">Criar senha</button></div>';
+    document.getElementById("s-criar").addEventListener("click", function(){
+      var a = document.getElementById("s-nova").value, b = document.getElementById("s-nova2").value;
+      var msg = document.getElementById("s-msg");
+      if (!senhaValida(a)){ msg.textContent = "❌ Use de 4 a 12 letras ou números."; return; }
+      if (a !== b){ msg.textContent = "❌ As senhas não são iguais."; return; }
+      gravarSenha(a).then(function(){ areaAberta = true; renderResp(); });
+    });
+    return;
+  }
+  if (!areaAberta){
+    el.innerHTML = '<div class="cartao"><div class="item-nome">Área do responsável</div>' +
+      '<label>Senha</label><input type="password" id="s-entrar" autocomplete="current-password">' +
+      '<div class="msg" id="s-msg"></div><button class="btn" id="s-abrir" type="button">Entrar</button></div>';
+    document.getElementById("s-abrir").addEventListener("click", function(){
+      var v = document.getElementById("s-entrar").value;
+      conferirSenha(v).then(function(ok){
+        if (ok){ areaAberta = true; renderResp(); }
+        else document.getElementById("s-msg").textContent = "❌ Senha incorreta. Nada foi alterado.";
+      });
+    });
+    return;
+  }
+  /* área aberta */
+  var html = "";
+  html += '<div class="cartao"><div class="item-linha"><span class="item-nome">Área aberta</span>' +
+    '<button class="btn-mini" id="r-bloquear" type="button">Bloquear</button></div></div>';
+
+  html += '<h2>Conteúdos</h2><div class="cartao">' +
+    '<label>Nome do conteúdo</label><input type="text" id="c-nome">' +
+    '<label>Classificação</label><div id="c-chips">'+chipsHTML("L","novo-conteudo")+'</div>' +
+    '<div class="msg" id="c-msg"></div><button class="btn" id="c-add" type="button">Cadastrar conteúdo</button></div>';
+  var faixaNovoConteudo = "L";
+  dados.conteudos.forEach(function(c){
+    html += '<div class="cartao"><div class="item-linha"><span class="item-nome">'+esc(c.nome)+'</span>'+seloHTML(c.faixa)+'</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-mini" data-editar-conteudo="'+c.id+'" type="button">Editar</button>' +
+      '<button class="btn-mini" data-apagar-conteudo="'+c.id+'" type="button">Apagar</button></div>' +
+      '<div id="edit-c-'+c.id+'"></div>' +
+      '<label>Liberar para</label><select id="lib-sel-'+c.id+'">' +
+      dados.dependentes.map(function(d){ return '<option value="'+d.id+'">'+esc(d.nome)+'</option>'; }).join("") +
+      '</select><button class="btn-sec" data-liberar="'+c.id+'" type="button">Autorizar mesmo assim</button></div>';
+  });
+
+  html += '<h2>Dependentes</h2><div class="cartao">' +
+    '<label>Nome do dependente</label><input type="text" id="d-nome">' +
+    '<label>Fase</label><div id="d-chips">'+chipsHTML("L","novo-dependente")+'</div>' +
+    '<div class="msg" id="d-msg"></div><button class="btn" id="d-add" type="button">Cadastrar dependente</button></div>';
+  var faixaNovoDep = "L";
+  dados.dependentes.forEach(function(d){
+    var auts = dados.autorizacoes.filter(function(a){ return a.dependenteId === d.id; });
+    var hist = "";
+    auts.forEach(function(a){
+      var cn = ""; dados.conteudos.forEach(function(c){ if (c.id === a.conteudoId) cn = c.nome; });
+      hist += "✔ " + esc(cn) + " — autorizado em " + esc(a.data) +
+        ' <button class="btn-mini" data-revogar="'+a.id+'" type="button">Tirar</button><br>';
+    });
+    (d.continuacoes || []).forEach(function(ct){
+      hist += "Supervisão continuada em " + esc(ct.data) + " — " + esc(ct.motivo) + "<br>";
+    });
+    if (d.supervisao && d.supervisao.ativa === false) hist += "Supervisão encerrada em " + esc(d.supervisao.encerradaEm || "") + "<br>";
+    html += '<div class="cartao"><div class="item-linha"><span class="item-nome">'+esc(d.nome)+'</span>'+seloHTML(d.faixa)+'</div>' +
+      '<label>Mudar a fase</label><div id="dep-chips-'+d.id+'">'+chipsHTML(d.faixa,"dep-"+d.id)+'</div>' +
+      (hist ? '<div class="historico">'+hist+'</div>' : '') +
+      '<label>Continuar a supervisão (motivo)</label><input type="text" id="cont-motivo-'+d.id+'">' +
+      '<button class="btn-sec" data-continuar="'+d.id+'" type="button">Continuar supervisão</button> ' +
+      ((d.supervisao && d.supervisao.ativa === false)
+        ? '<button class="btn-sec" data-reativar="'+d.id+'" type="button">Reativar supervisão</button>'
+        : '<button class="btn-sec" data-encerrar="'+d.id+'" type="button">Encerrar supervisão</button>') +
+      '</div>';
+  });
+
+  html += '<h2>Senha</h2><div class="cartao">' +
+    '<label>Senha atual</label><input type="password" id="t-atual" autocomplete="current-password">' +
+    '<label>Nova senha (4 a 12 letras ou números)</label><input type="password" id="t-nova" autocomplete="new-password">' +
+    '<div class="msg" id="t-msg"></div><button class="btn" id="t-trocar" type="button">Trocar a senha</button></div>';
+
+  el.innerHTML = html;
+
+  document.getElementById("r-bloquear").addEventListener("click", function(){ areaAberta = false; renderResp(); });
+  ligarChips(el, "novo-conteudo", function(f){ faixaNovoConteudo = f; });
+  ligarChips(el, "novo-dependente", function(f){ faixaNovoDep = f; });
+  dados.dependentes.forEach(function(d){
+    ligarChips(el, "dep-"+d.id, function(f){
+      d.faixa = f; salvar(); renderConteudos(); renderDependentes(); renderResp();
+    });
+  });
+  document.getElementById("c-add").addEventListener("click", function(){
+    var nome = document.getElementById("c-nome").value.trim();
+    var msg = document.getElementById("c-msg");
+    if (!nome){ msg.textContent = "❌ Escreva o nome do conteúdo."; return; }
+    dados.conteudos.push({id:novoId(), nome:nome, faixa:faixaNovoConteudo});
+    salvar(); renderConteudos(); renderResp();
+  });
+  document.getElementById("d-add").addEventListener("click", function(){
+    var nome = document.getElementById("d-nome").value.trim();
+    var msg = document.getElementById("d-msg");
+    if (!nome){ msg.textContent = "❌ Escreva o nome do dependente."; return; }
+    dados.dependentes.push({id:novoId(), nome:nome, faixa:faixaNovoDep, supervisao:{ativa:true, encerradaEm:null}, continuacoes:[]});
+    salvar(); renderDependentes(); renderResp();
+  });
+  el.querySelectorAll("[data-apagar-conteudo]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-apagar-conteudo");
+      dados.conteudos = dados.conteudos.filter(function(c){ return c.id !== id; });
+      dados.autorizacoes = dados.autorizacoes.filter(function(a){ return a.conteudoId !== id; });
+      salvar(); renderConteudos(); renderResp();
+    });
+  });
+  el.querySelectorAll("[data-editar-conteudo]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-editar-conteudo");
+      var c = null; dados.conteudos.forEach(function(x){ if (x.id===id) c = x; });
+      if (!c) return;
+      var box = document.getElementById("edit-c-"+id);
+      var fEdit = c.faixa;
+      box.innerHTML = '<label>Nome</label><input type="text" id="ec-nome-'+id+'" value="'+esc(c.nome)+'">' +
+        '<label>Classificação</label><div id="ec-chips-'+id+'">'+chipsHTML(c.faixa,"edit-"+id)+'</div>' +
+        '<button class="btn-sec" id="ec-salvar-'+id+'" type="button">Salvar</button>';
+      ligarChips(box, "edit-"+id, function(f){ fEdit = f; });
+      document.getElementById("ec-salvar-"+id).addEventListener("click", function(){
+        var n = document.getElementById("ec-nome-"+id).value.trim();
+        if (n) c.nome = n;
+        c.faixa = fEdit; salvar(); renderConteudos(); renderResp();
+      });
+    });
+  });
+  el.querySelectorAll("[data-liberar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var cid = b.getAttribute("data-liberar");
+      var sel = document.getElementById("lib-sel-"+cid);
+      if (!sel || !sel.value) return;
+      var ja = dados.autorizacoes.some(function(a){ return a.conteudoId===cid && a.dependenteId===sel.value; });
+      if (!ja) dados.autorizacoes.push({id:novoId(), conteudoId:cid, dependenteId:sel.value, data:hoje()});
+      salvar(); renderResp();
+    });
+  });
+  el.querySelectorAll("[data-revogar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-revogar");
+      dados.autorizacoes = dados.autorizacoes.filter(function(a){ return a.id !== id; });
+      salvar(); renderResp();
+    });
+  });
+  el.querySelectorAll("[data-continuar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-continuar");
+      var motivo = document.getElementById("cont-motivo-"+id).value.trim();
+      dados.dependentes.forEach(function(d){
+        if (d.id === id){
+          if (!d.continuacoes) d.continuacoes = [];
+          d.continuacoes.push({data:hoje(), motivo:motivo || "continua"});
+          if (!d.supervisao) d.supervisao = {ativa:true, encerradaEm:null};
+          d.supervisao.ativa = true; d.supervisao.encerradaEm = null;
+        }
+      });
+      salvar(); renderDependentes(); renderResp();
+    });
+  });
+  el.querySelectorAll("[data-encerrar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-encerrar");
+      dados.dependentes.forEach(function(d){
+        if (d.id === id){ if (!d.supervisao) d.supervisao = {}; d.supervisao.ativa = false; d.supervisao.encerradaEm = hoje(); }
+      });
+      salvar(); renderDependentes(); renderResp();
+    });
+  });
+  el.querySelectorAll("[data-reativar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-reativar");
+      dados.dependentes.forEach(function(d){
+        if (d.id === id){ d.supervisao.ativa = true; d.supervisao.encerradaEm = null; }
+      });
+      salvar(); renderDependentes(); renderResp();
+    });
+  });
+  document.getElementById("t-trocar").addEventListener("click", function(){
+    var atual = document.getElementById("t-atual").value;
+    var nova = document.getElementById("t-nova").value;
+    var msg = document.getElementById("t-msg");
+    conferirSenha(atual).then(function(ok){
+      if (!ok){ msg.textContent = "❌ Senha atual incorreta. Nada foi alterado."; return; }
+      if (!senhaValida(nova)){ msg.textContent = "❌ A nova senha precisa de 4 a 12 letras ou números."; return; }
+      gravarSenha(nova).then(function(){ msg.textContent = "✅ Senha trocada."; });
+    });
+  });
+}
+
+aplicarTema();
+renderConteudos();
+renderDependentes();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+</script>
+</body>
+</html>
