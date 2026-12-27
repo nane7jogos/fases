@@ -287,9 +287,18 @@ function sha256(texto){
   return Promise.resolve(hashReserva(texto));
 }
 function registroSenha(){ try{ var r = localStorage.getItem("fases-senha"); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+/* Trava de tentativas: 5 erros seguidos = 5 minutos sem poder tentar (conserto da revisão cruzada, turno 27). */
+function travaSenha(){ try{ return JSON.parse(localStorage.getItem("fases-trava")) || {erros:0, ate:0}; }catch(e){ return {erros:0, ate:0}; } }
+function minutosTravada(){ var t = travaSenha(); return t.ate > Date.now() ? Math.ceil((t.ate - Date.now()) / 60000) : 0; }
 function conferirSenha(digitada){
   var reg = registroSenha(); if (!reg) return Promise.resolve(false);
-  return sha256(reg.salt + ":" + digitada).then(function(h){ return h === reg.hash; });
+  if (minutosTravada()) return Promise.resolve(false);
+  return sha256(reg.salt + ":" + digitada).then(function(h){
+    var ok = h === reg.hash, t = travaSenha();
+    if (ok) t = {erros:0, ate:0}; else { t.erros++; if (t.erros >= 5) { t = {erros:0, ate:Date.now() + 5*60000}; } }
+    try{ localStorage.setItem("fases-trava", JSON.stringify(t)); }catch(e){}
+    return ok;
+  });
 }
 function gravarSenha(nova){
   var salt = novoId() + novoId();
@@ -339,7 +348,7 @@ function renderResp(){
       var v = document.getElementById("s-entrar").value;
       conferirSenha(v).then(function(ok){
         if (ok){ areaAberta = true; renderResp(); }
-        else document.getElementById("s-msg").textContent = "❌ Senha incorreta. Nada foi alterado.";
+        else document.getElementById("s-msg").textContent = minutosTravada() ? "❌ Muitas tentativas. Espere " + minutosTravada() + " min." : "❌ Senha incorreta. Nada foi alterado.";
       });
     });
     return;
